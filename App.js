@@ -1,6 +1,9 @@
 import React from 'react';
 import { StyleSheet, Text, View, ImageBackground, ActivityIndicator } from 'react-native';
 import { useFonts } from 'expo-font';
+import PalabraOculta from './src/components/PalabraOculta';
+import ImagenAhorcado from './src/components/ImagenAhorcado.js';
+import Teclado from './src/components/Teclado.js';
 
 export default function App() {
   const [fontsLoaded] = useFonts({
@@ -19,6 +22,13 @@ export default function App() {
     >
       <View style={styles.container}>
         <Text style={styles.titulo}>Ahorcadito</Text>
+<ImagenAhorcado errores={6} /> 
+<PalabraOculta palabra="REACT" letrasAdivinadas={['R', 'A']} />
+<Teclado 
+  letrasUsadas={['A', 'E', 'I']} 
+  onPresionarLetra={(l) => console.log('Letra tocada:', l)} 
+/>
+
         
         
       </View>
