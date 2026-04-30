@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 
+
 const PalabraOculta = ({ palabra, letrasAdivinadas }) => {
   const renderPalabra = palabra.split('').map((letra, index) => {
     const mostrarLetra = letrasAdivinadas.includes(letra);

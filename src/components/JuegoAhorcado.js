@@ -6,6 +6,7 @@ import ImagenAhorcado from './ImagenAhorcado.js';
 import PalabraOculta from './PalabraOculta';
 import Teclado from './Teclado';
 
+
 const JuegoAhorcado = () => {
   const dispatch = useDispatch();
   
