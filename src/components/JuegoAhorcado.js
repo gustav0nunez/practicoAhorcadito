@@ -37,11 +37,11 @@ const JuegoAhorcado = () => {
         <PalabraOculta palabra={palabraActual} letrasAdivinadas={letrasUsadas} />
 
         {estatus === 'jugando' ? (
-          <Teclado onPresionarLetra={handleLetraPress} letrasUsadas={letrasUsadas} />
+          <Teclado onPresionarLetra={handleLetraPress} letrasUsadas={letrasUsadas} palabraActual={palabraActual}/>
         ) : (
           <View style={styles.resultadoContainer}>
             <Text style={[styles.resultadoTexto, estatus === 'ganó' ? styles.ganaste : styles.perdiste]}>
-              {estatus === 'ganó' ? '¡GANASTE! 🎉' : `PERDISTE... era: ${palabraActual}`}
+              {estatus === 'ganó' ? '¡GANASTE!' : `PERDISTE... era: ${palabraActual}`}
             </Text>
             
             <TouchableOpacity style={styles.botonReiniciar} onPress={reiniciar}>

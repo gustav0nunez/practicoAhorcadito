@@ -1,39 +1,55 @@
 import React from 'react';
 import { View, TouchableOpacity, Text, StyleSheet, Image } from 'react-native';
 
-const Teclado = ({ onPresionarLetra, letrasUsadas }) => {
+const Teclado = ({ onPresionarLetra, letrasUsadas, palabraActual }) => {
   const abecedario = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
 
   return (
     <View style={styles.container}>
     {abecedario.map((letra) => {
       const yaUsada = letrasUsadas.includes(letra);
+      const esAcierto = yaUsada && palabraActual.includes(letra);
+        const esError = yaUsada && !palabraActual.includes(letra);
 
       return (
-        <TouchableOpacity
-          key={letra}
-          style={styles.boton}
-          onPress={() => onPresionarLetra(letra)}
-          disabled={yaUsada}
-        >
-          <View style={styles.contenedorTecla}>
-            <Text style={[styles.textoBoton, yaUsada && styles.textoUsado]}>{letra}</Text>
-            
-            {yaUsada && (
-              <Image 
-                source={require('../../assets/img/redCross.png')} 
-                style={styles.cruz} 
-              />
-            )}
-          </View>
-        </TouchableOpacity>
-      );
-    })} 
-  </View>
+          <TouchableOpacity
+            key={letra}
+            style={[
+              styles.boton, 
+              esAcierto && styles.botonAcierto, 
+              esError && styles.botonError     
+            ]}
+            onPress={() => onPresionarLetra(letra)}
+            disabled={yaUsada}
+          >
+            <View style={styles.contenedorTecla}>
+              <Text style={[styles.textoBoton, yaUsada && styles.textoUsado]}>
+                {letra}
+              </Text>
+              
+             
+              {esError && (
+                <Image 
+                  source={require('../../assets/img/redCross.png')} 
+                  style={styles.cruz} 
+                />
+              )}
+            </View>
+          </TouchableOpacity>
+        );
+      })}
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
+  
+  botonAcierto: {
+    backgroundColor: '#16a34a', 
+  },
+  botonError: {
+    backgroundColor: '#475569', 
+  },
   container: {
     flexDirection: 'row',
     flexWrap: 'wrap',
